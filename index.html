@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クリックゲーム</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+        }
+        #game-area {
+            width: 400px;
+            height: 400px;
+            border: 2px solid #333;
+            margin: 20px auto;
+            position: relative;
+            background-color: white;
+            cursor: pointer;
+        }
+        .target {
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+        }
+        #score {
+            font-size: 24px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>クリックゲーム</h1>
+    <div id="score">スコア: 0</div>
+    <div id="game-area"></div>
+
+    <script>
+        let score = 0;
+        const gameArea = document.getElementById('game-area');
+        const scoreDisplay = document.getElementById('score');
+
+        function createTarget() {
+            const target = document.createElement('div');
+            target.className = 'target';
+            
+            // ランダムな位置に配置
+            const x = Math.random() * (gameArea.offsetWidth - 50);
+            const y = Math.random() * (gameArea.offsetHeight - 50);
+            
+            target.style.left = x + 'px';
+            target.style.top = y + 'px';
+            
+            // クリックでスコア加算
+            target.addEventListener('click', function() {
+                score++;
+                scoreDisplay.textContent = 'スコア: ' + score;
+                this.remove(); // クリックで消える
+                createTarget(); // 新しいターゲットを生成
+            });
+            
+            gameArea.appendChild(target);
+        }
+
+        // 初期のターゲット生成
+        createTarget();
+    </script>
+</body>
+</html>
